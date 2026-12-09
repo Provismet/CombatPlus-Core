@@ -27,7 +27,7 @@ public record IsDualWeaponCondition () implements ItemCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<IsDualWeaponCondition> codec () {
         return CODEC;
     }
 }

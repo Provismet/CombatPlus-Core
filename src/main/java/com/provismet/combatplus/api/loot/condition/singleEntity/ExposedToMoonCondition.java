@@ -20,7 +20,7 @@ public record ExposedToMoonCondition () implements SingleEntityCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ExposedToMoonCondition> codec () {
         return CODEC;
     }
 }

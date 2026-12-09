@@ -41,7 +41,7 @@ public record RelativeHealthCondition (CombatPlusLootContext.Comparison comparis
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<RelativeHealthCondition> codec () {
         return CODEC;
     }
 }

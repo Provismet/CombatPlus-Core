@@ -27,7 +27,7 @@ public record IsMeleeWeaponCondition () implements ItemCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<IsMeleeWeaponCondition> codec () {
         return CODEC;
     }
 }

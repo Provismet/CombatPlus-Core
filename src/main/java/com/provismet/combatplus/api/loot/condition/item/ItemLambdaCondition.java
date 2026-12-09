@@ -36,7 +36,7 @@ public record ItemLambdaCondition (Identifier function) implements ItemCondition
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ItemLambdaCondition> codec () {
         return CODEC;
     }
 }

@@ -37,7 +37,7 @@ public record TickModuloCondition (LevelBasedValue interval) implements SingleEn
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<TickModuloCondition> codec () {
         return CODEC;
     }
 }

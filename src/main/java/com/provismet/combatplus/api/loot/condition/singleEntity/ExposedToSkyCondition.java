@@ -31,7 +31,7 @@ public record ExposedToSkyCondition () implements SingleEntityCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ExposedToSkyCondition> codec () {
         return CODEC;
     }
 }

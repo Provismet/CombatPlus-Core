@@ -50,7 +50,7 @@ public class ApplyToUserCondition extends AbstractSingleWrapperCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ApplyToUserCondition> codec () {
         return CODEC;
     }
 }

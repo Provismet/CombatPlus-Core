@@ -42,7 +42,7 @@ public record SingleEntityLambdaCondition (Identifier function) implements Singl
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<SingleEntityLambdaCondition> codec () {
         return CODEC;
     }
 }

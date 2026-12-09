@@ -20,7 +20,7 @@ public record ExposedToSunCondition () implements SingleEntityCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ExposedToSunCondition> codec () {
         return CODEC;
     }
 }

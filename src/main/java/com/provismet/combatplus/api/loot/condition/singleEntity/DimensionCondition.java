@@ -29,7 +29,7 @@ public record DimensionCondition (Identifier dimension) implements SingleEntityC
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<DimensionCondition> codec () {
         return CODEC;
     }
 }

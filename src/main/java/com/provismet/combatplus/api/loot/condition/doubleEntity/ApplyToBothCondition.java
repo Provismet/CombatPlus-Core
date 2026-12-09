@@ -29,7 +29,7 @@ public class ApplyToBothCondition extends AbstractSingleWrapperCondition {
 
     @Override
     @NotNull
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams () {
         return ImmutableSet.of(
             LootContextParams.THIS_ENTITY,
             CombatPlusLootContextParameters.TARGET_ENTITY,
@@ -41,7 +41,7 @@ public class ApplyToBothCondition extends AbstractSingleWrapperCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ApplyToBothCondition> codec () {
         return CODEC;
     }
 

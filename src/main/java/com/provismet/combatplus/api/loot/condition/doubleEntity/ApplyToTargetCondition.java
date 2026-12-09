@@ -51,7 +51,7 @@ public class ApplyToTargetCondition extends AbstractSingleWrapperCondition {
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ApplyToTargetCondition> codec () {
         return CODEC;
     }
 }

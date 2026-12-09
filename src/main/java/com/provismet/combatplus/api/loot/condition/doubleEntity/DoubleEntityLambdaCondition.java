@@ -36,7 +36,7 @@ public record DoubleEntityLambdaCondition (Identifier function) implements Doubl
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<DoubleEntityLambdaCondition> codec () {
         return CODEC;
     }
 }

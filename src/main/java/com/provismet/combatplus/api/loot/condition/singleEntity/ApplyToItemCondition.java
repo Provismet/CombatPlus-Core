@@ -17,7 +17,7 @@ import java.util.Set;
  *
  * @param condition The condition to apply.
  */
-public record ApplyToItemCondition(LootItemCondition condition) implements SingleEntityCondition {
+public record ApplyToItemCondition (LootItemCondition condition) implements SingleEntityCondition {
     public static final MapCodec<ApplyToItemCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(LootItemCondition.DIRECT_CODEC.fieldOf("applied_condition").forGetter(ApplyToItemCondition::condition)).apply(instance, ApplyToItemCondition::new));
 
     @Override
@@ -28,7 +28,7 @@ public record ApplyToItemCondition(LootItemCondition condition) implements Singl
 
     @Override
     @NotNull
-    public Set<ContextKey<?>> getReferencedContextParams() {
+    public Set<ContextKey<?>> requiredContextParams () {
         return SingleEntityCondition.getExtendedRequiredParameters();
     }
 
@@ -50,7 +50,7 @@ public record ApplyToItemCondition(LootItemCondition condition) implements Singl
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ApplyToItemCondition> codec () {
         return CODEC;
     }
 }

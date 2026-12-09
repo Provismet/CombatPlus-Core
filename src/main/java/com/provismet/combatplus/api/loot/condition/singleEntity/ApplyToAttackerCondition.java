@@ -20,12 +20,12 @@ import java.util.Set;
  *
  * @param condition The {@link SingleEntityCondition} to apply.
  */
-public record ApplyToAttackerCondition(LootItemCondition condition) implements SingleEntityCondition {
+public record ApplyToAttackerCondition (LootItemCondition condition) implements SingleEntityCondition {
     public static final MapCodec<ApplyToAttackerCondition> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(LootItemCondition.DIRECT_CODEC.fieldOf("applied_condition").forGetter(ApplyToAttackerCondition::condition)).apply(instance, ApplyToAttackerCondition::new));
 
     @Override
     @NotNull
-    public Set<ContextKey<?>> getReferencedContextParams () {
+    public Set<ContextKey<?>> requiredContextParams () {
         return ImmutableSet.of(
             LootContextParams.ENCHANTMENT_LEVEL,
             LootContextParams.ATTACKING_ENTITY
@@ -53,7 +53,7 @@ public record ApplyToAttackerCondition(LootItemCondition condition) implements S
 
     @Override
     @NotNull
-    public MapCodec<? extends LootItemCondition> codec () {
+    public MapCodec<ApplyToAttackerCondition> codec () {
         return CODEC;
     }
 }
